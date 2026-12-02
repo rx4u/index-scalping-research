@@ -63,3 +63,14 @@ python sahi_check.py
 ```
 
 Approve your Regular key in Sahi's dashboard if prompted. Enter your key ID and API secret at the hidden terminal prompts. For a TOTP key, also enter the current six-digit authenticator code. For a Regular key, leave the code blank. The check requests the `marketdata.read` scope and prints the latest completed Nifty candle and a near-the-money call/put snapshot when available. Run during market hours to check active quotes. It does not measure streaming latency. [Sahi SDK](https://docs.sahi.com/sdk/python/authentication/)
+
+### Market-hours Mac paper alerts
+
+Download `sahi_alert.py` and run it with the same Python environment used for the Sahi check. A dry run can check local notification delivery without credentials.
+
+```zsh
+~/.venv/bin/python ~/Downloads/sahi_alert.py --test-notification
+~/.venv/bin/python ~/Downloads/sahi_alert.py
+```
+
+The second command accepts the TOTP key ID, API secret and current six-digit code at hidden prompts. It uses Mac trust, requests market-data scope, and holds the Sahi access token in memory for this session. Start it before the first 09:30 IST check and leave the Mac awake and terminal running. It polls for completed one-minute candles around the scheduled checks, suppresses stale signals after 90 seconds, and deduplicates paper notifications on the Mac. It stops at 15:30 IST and must be started again for the next session. The alert prints the signal index level and sends a Mac notification. It has no broker order path. This is one-session monitoring, with no unattended login or options execution.
