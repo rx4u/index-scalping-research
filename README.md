@@ -52,3 +52,14 @@ python options.py --schedule data/selected_index_trades.csv --contracts data/con
 ```
 
 The sample rate flags are for NSE options at the post-April-2026 schedule used in the proxy. Use the period-appropriate values for a real tape and reconcile against contract notes. The quote mode replays an underlying-derived schedule, with its bar-level stop trigger resolution. Minute premium proxies have their own clearly labeled report.
+
+## Sahi market-data check
+
+From a local terminal in the repository, install the optional official SDK and run the check.
+
+```sh
+python -m pip install sahiapi
+python sahi_check.py
+```
+
+Approve your Regular key in Sahi's dashboard if prompted. Enter your key ID and API secret at the two hidden terminal prompts. The check requests the `marketdata.read` scope and prints the latest completed Nifty candle and a near-the-money call/put snapshot when available. Run during market hours to check active quotes. It does not measure streaming latency. [Sahi SDK](https://docs.sahi.com/sdk/python/authentication/)
