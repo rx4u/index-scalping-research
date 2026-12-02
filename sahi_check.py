@@ -1,4 +1,4 @@
-"""Check Nifty candles and option depth with a Regular market-data key."""
+"""Check Nifty candles and option depth with a market-data key."""
 import sys
 from datetime import datetime, timedelta
 from getpass import getpass
@@ -58,13 +58,27 @@ def main():
     if not key_id or not secret:
         print("Both credential fields are required.", file=sys.stderr)
         return 1
+    totp = getpass("Current six-digit authenticator code (Enter for Regular key): ").strip()
+    if totp and (len(totp) != 6 or not totp.isascii() or not totp.isdigit()):
+        print("Enter the current six-digit authenticator code.", file=sys.stderr)
+        return 1
+
+    stage = "authentication"
     try:
-        api = SahiAPI.from_credentials(key_id=key_id, secret=secret, scopes=["marketdata.read"])
+        api = SahiAPI.from_credentials(key_id=key_id, secret=secret, totp=totp or None,
+                                       scopes=["marketdata.read"])
         print("Read-only authentication succeeded.")
+        stage = "market data"
         return 0 if inspect_feed(api, datetime.now(IST)) else 1
     except Exception as exc:
-        print(f"Sahi check failed ({type(exc).__name__}). Check daily approval and market-data access.",
-              file=sys.stderr)
+        name = type(exc).__name__
+        print(f"Sahi {stage} failed ({name}).", file=sys.stderr)
+        if name in {"SahiConnectionException", "SahiTimeoutException"}:
+            print("Check network access to Sahi and try again.", file=sys.stderr)
+        elif name == "SahiKeyNotApprovedException":
+            print("Approve the Regular key in the Sahi dashboard.", file=sys.stderr)
+        elif name == "SahiInvalidTotpException":
+            print("Use a fresh authenticator code for this key and check your device clock.", file=sys.stderr)
         return 1
 
 

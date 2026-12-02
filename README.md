@@ -62,4 +62,4 @@ python -m pip install sahiapi
 python sahi_check.py
 ```
 
-Approve your Regular key in Sahi's dashboard if prompted. Enter your key ID and API secret at the two hidden terminal prompts. The check requests the `marketdata.read` scope and prints the latest completed Nifty candle and a near-the-money call/put snapshot when available. Run during market hours to check active quotes. It does not measure streaming latency. [Sahi SDK](https://docs.sahi.com/sdk/python/authentication/)
+Approve your Regular key in Sahi's dashboard if prompted. Enter your key ID and API secret at the hidden terminal prompts. For a TOTP key, also enter the current six-digit authenticator code. For a Regular key, leave the code blank. The check requests the `marketdata.read` scope and prints the latest completed Nifty candle and a near-the-money call/put snapshot when available. Run during market hours to check active quotes. It does not measure streaming latency. [Sahi SDK](https://docs.sahi.com/sdk/python/authentication/)
