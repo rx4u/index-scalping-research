@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101613"><title>Nifty Desk</title>
+<link rel="stylesheet" href="/desk.css">
+<script type="module" src="/desk.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#overview"><span class="mark">≋</span>Nifty Desk</a><nav aria-label="Workspace"><a href="#overview">Market</a><a href="#journal">Paper journal</a><a href="#research">Research</a></nav><button id="connect">Connect Sahi</button></header>
+<main id="overview">
+<div class="hero"><div><p class="eyebrow">NSE · INDIA STANDARD TIME</p><h1>NIFTY 50</h1><div class="price" id="price">—</div></div><div class="hero-right"><span class="status" id="mode">Loading archive</span><label>Replay session <select id="sessions" aria-label="Replay session"></select></label></div></div>
+<p id="feed" class="muted" role="status">Loading the market archive…</p>
+<div class="grid">
+<section class="card chart"><div class="card-head"><div><h2>Intraday chart</h2><p id="chartDate">Completed 1-minute candles</p></div><button id="notifications">Enable alerts</button></div><canvas id="plot" role="img" aria-label="Nifty intraday price and breakout boundaries"></canvas><p id="cursor" aria-live="polite">Move over the chart to inspect a price.</p><div class="legend"><span>Index close</span><span>Upper band</span><span>Lower band</span></div></section>
+<section class="card signals"><div class="card-head"><div><h2>Breakout signals</h2><p>Half-hour opposite-band rule</p></div><span id="position" class="status">Flat</span></div><div class="bands"><div><span>Upper band</span><strong id="upper">—</strong></div><div><span>Lower band</span><strong id="lower">—</strong></div></div><p class="muted" id="next">09:30–15:00 IST checks</p><div id="events" class="events"></div></section>
+</div>
+<section class="card options"><div class="card-head"><div><h2>Option quotes</h2><p id="quoteStatus">Connect Sahi to see the nearest-expiry call and put.</p></div></div><div class="scroll"><table><thead><tr><th>Contract</th><th>Strike</th><th>Expiry</th><th>Bid / size</th><th>Ask / size</th><th>Spread</th><th></th></tr></thead><tbody id="quotes"></tbody></table></div></section>
+<section class="card" id="journal"><div class="card-head"><div><h2>Paper journal</h2><p>Record a simulated option fill. Saved in this browser.</p></div><button id="export">Export CSV</button></div>
+<form id="trade" class="trade"><label>Call or put<select name="kind"><option>CE</option><option>PE</option></select></label><label>Strike<input name="strike" type="number" min="0.01" step=".01" required></label><label>Expiry<input name="expiry" type="date" required></label><label>Entry ask (₹)<input name="entry" type="number" min="0.01" step=".01" required></label><label>Units<input name="units" type="number" min="1" step="1" required></label><label>Exit bid (₹)<input name="exit" type="number" min="0" step=".01" required></label><label>Fees (₹)<input name="fee" type="number" min="0" step=".01" required></label><button type="submit">Save paper trade</button></form>
+<div class="scroll"><table><thead><tr><th>Contract</th><th>Entry ask</th><th>Exit bid</th><th>Units</th><th>Fees</th><th>Net ₹</th></tr></thead><tbody id="trades"></tbody></table></div></section>
+<section class="card" id="research"><h2>Backtest evidence</h2><p>Across 453 reused test sessions, the half-hour breakout recorded +1,098.55 Nifty index points at 2 bp modeled cost and −972.81 at 5 bp. The adjusted interval at 2 bp included zero.</p><a href="https://github.com/rx4u/index-scalping-research/blob/codex/evidence-backtest/docs/research.md#published-rule-follow-up">Read the research report</a></section>
+</main>
+<dialog id="login"><form id="credentials"><h2>Connect to Sahi</h2><p>Enter the desk access code set in your Vercel project. Sahi credentials remain on the server.</p><label>Desk access code<input id="code" type="password" autocomplete="off" required></label><div class="controls"><button type="button" id="cancel">Cancel</button><button type="submit">Connect</button></div></form></dialog>
+</body></html>

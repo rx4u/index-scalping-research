@@ -74,3 +74,7 @@ Download `sahi_alert.py` and run it with the same Python environment used for th
 ```
 
 The second command accepts the TOTP key ID, API secret and current six-digit code at hidden prompts. It uses Mac trust, requests market-data scope, and holds the Sahi access token in memory for this session. Start it before the first 09:30 IST check and leave the Mac awake and terminal running. It polls for completed one-minute candles around the scheduled checks, suppresses stale signals after 90 seconds, and deduplicates paper notifications on the Mac. It stops at 15:30 IST and must be started again for the next session. The alert prints the signal index level and sends a Mac notification. It has no broker order path. This is one-session monitoring, with no unattended login or options execution.
+
+## Nifty Desk web app
+
+The Vercel-ready browser workspace lives in [web/](web/README.md). It includes chart replay, the frozen breakout signals, read-only Sahi market data and a paper journal.
